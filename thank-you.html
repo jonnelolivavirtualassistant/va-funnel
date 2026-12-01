@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thanks! | Jonnel Oliva</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="images/avatar-photo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="thanks">
+  <main class="wrap thanks__in">
+    <div class="thanks__badge">✓</div>
+    <h1>Got it. Talk soon!</h1>
+    <p class="lead" id="ty-lead">I'll reply within one business day with a few times for your free 15-minute call.</p>
+    <p class="ty-mail" id="ty-mail" hidden>Your email app should have opened with your details filled in. <b>Hit send</b> so your request reaches me.</p>
+    <a class="btn ty-book" id="ty-book" href="#" target="_blank" rel="noopener" hidden>Pick a time for your call →</a>
+    <ol class="steps steps--compact">
+      <li><h3 data-s1>Check your inbox</h3><p data-s1p>Look for a reply from me, and peek in spam just in case.</p></li>
+      <li><h3 data-s2>Pick a time</h3><p data-s2p>Choose a call slot that works for you.</p></li>
+      <li><h3>We map it out</h3><p>You leave the call with a clear plan, whether we work together or not.</p></li>
+    </ol>
+    <p class="muted">While you wait, say hi:</p>
+    <ul class="contact contact--center">
+      <li><a href="https://www.linkedin.com/in/jonnelolivavirtualassistant/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="mailto:jonnelolivavirtualassistant@gmail.com">Email</a></li>
+      <li><a href="https://www.facebook.com/CYASTO/" target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+    <a href="index.html" class="btn btn--ghost">← Back to the page</a>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    const { bookingUrl } = window.FUNNEL
+    const sent = sessionStorage.getItem('sent')
+    if (!sent) document.getElementById('ty-mail').hidden = false
+    if (bookingUrl) {
+      const b = document.getElementById('ty-book')
+      b.href = bookingUrl
+      b.hidden = false
+      document.getElementById('ty-lead').textContent = 'Last step: pick a time that works for you. It takes 10 seconds.'
+      document.querySelector('[data-s1]').textContent = 'Pick a time'
+      document.querySelector('[data-s1p]').textContent = 'Use the button above to grab a slot on my calendar.'
+      document.querySelector('[data-s2]').textContent = 'Get the invite'
+      document.querySelector('[data-s2p]').textContent = 'A calendar invite with the call link lands in your inbox.'
+    }
+  </script>
+</body>
+</html>
